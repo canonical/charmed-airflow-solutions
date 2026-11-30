@@ -102,11 +102,15 @@ destroy-with-overlay base_file overlay_file:
     just destroy-model
     just clean_tfvars "${base_file}"
 
-# Port-forward otel-collector and run goss COS tests
+# Port-forward otel-collector, run goss COS tests, and verify COS relations exist
 [private]
 goss-cos:
     #!/usr/bin/bash
     set -euxo pipefail
+    juju status -m airflow-test --format json | jq -e '
+      any(.applications["airflow-coordinator"].relations["send-otlp"][]?; ."related-application" == "otel-collector") and
+      any(.applications["airflow-coordinator"].relations["grafana-dashboards"][]?; ."related-application" == "otel-collector")
+    '
     kubectl port-forward -n airflow-test pod/otel-collector-0 13133:13133 8888:8888 &
     PF_PID=$!
     trap 'kill ${PF_PID} 2>/dev/null || true' EXIT

@@ -36,7 +36,6 @@ resource "juju_integration" "coordinator_to_otel_collector" {
     endpoint = "receive-otlp"
   }
   depends_on = [
-    module.airflow_coordinator,
     juju_application.otel_collector_k8s,
   ]
 }
@@ -53,7 +52,6 @@ resource "juju_integration" "coordinator_dashboards_to_otel_collector" {
     endpoint = "grafana-dashboards-consumer"
   }
   depends_on = [
-    module.airflow_coordinator,
     juju_application.otel_collector_k8s,
   ]
 }
