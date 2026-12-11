@@ -55,3 +55,19 @@ resource "juju_integration" "coordinator_dashboards_to_otel_collector" {
     juju_application.otel_collector_k8s,
   ]
 }
+
+resource "juju_integration" "coordinator_logging_to_otel_collector" {
+  count      = local.cos_enabled ? 1 : 0
+  model_uuid = var.model_uuid
+  application {
+    name     = module.airflow_coordinator.application.name
+    endpoint = module.airflow_coordinator.requires.logging
+  }
+  application {
+    name     = local.otel_collector_resolved_name
+    endpoint = "receive-loki-logs"
+  }
+  depends_on = [
+    juju_application.otel_collector_k8s,
+  ]
+}
