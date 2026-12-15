@@ -89,7 +89,7 @@ The following relations are automatically established:
 | `airflow-triggerer ↔ airflow-coordinator` | Triggerer registration and configuration. |
 | `airflow-dag-processor ↔ airflow-coordinator` | DAG processor registration and configuration. |
 | `airflow-executor ↔ airflow-coordinator` (when `executor` is set) | Executor configuration exchange. The coordinator sends global Airflow config to the executor, and the executor sends back executor-specific settings (e.g. pod templates). |
-| `airflow-coordinator ↔ otel-collector` (when `cos_configuration = true`) | OTLP telemetry endpoint and alert rules exchange (`send-otlp` ↔ `receive-otlp`) and Grafana dashboards export (`grafana-dashboards` ↔ `grafana-dashboards-consumer`). |
+| `airflow-coordinator ↔ otel-collector` (when `cos_configuration = true`) | OTLP telemetry endpoint and alert rules exchange (`send-otlp` ↔ `receive-otlp`), Grafana dashboards export (`grafana-dashboards` ↔ `grafana-dashboards-consumer`), and charm logs forwarding (`logging` ↔ `receive-loki-logs`). |
 
 ---
 
